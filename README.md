@@ -63,21 +63,4 @@ served from the 1-hour cache.
   recomputes only the dashboard's own measures (Taylor rate/gap, 2Y−FF gap,
   curve spreads, Excess CAPE Yield, Sahm-style gap, cycle quadrant).
 
-## Data-correctness rules (inherited from audits of the web version)
-
-- Missing FRED observations (`'.'`, e.g. shutdown gaps) are dropped, never
-  read as 0.
-- Inflation cards are computed on the **YoY %** series, never the raw price
-  index (which only rises, so its percentile would be permanently ~100).
-- Trending level series (payrolls, GDP, credit stocks, home prices…) are
-  percentile-ranked on **YoY growth**, with the basis labelled on each card.
-- Sahm Rule uses the published formula (3-mo avg minus lowest 3-mo avg of the
-  prior 12 months; trigger 0.50).
-- Openings per unemployed is month-aligned (JOLTS ÷ unemployed, same month).
-- LEI-style composite uses trailing-only percentiles (no look-ahead) and is
-  labelled as an own calculation — not the official Conference Board LEI.
-- Percentiles use a trailing ~6-year window ("6y %ile"). Series whose latest
-  observation is implausibly old are flagged **Stale** and excluded from
-  scorecards; discontinued series are not in the catalog.
-
 Not investment advice.
